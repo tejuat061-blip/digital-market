@@ -1,248 +1,526 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Daily Market Rates and Price Updates">
-    <title>MarketPulse | Daily Market Rates</title>
+    <meta name="description" content="MarketPulse - Digital Marketing Rates, SEO Intelligence, Social Media Analytics and AI Marketing Tools.">
+    <title>MarketPulse | Digital Marketing Intelligence</title>
 
     <link rel="stylesheet" href="style.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Sidebar -->
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <div class="logo">
-            <span class="logo-icon"><i data-lucide="trending-up"></i></span>
+            <span class="logo-icon">📈</span>
             <h2>Market<span>Pulse</span></h2>
         </div>
 
-        <p class="menu-title">MAIN MENU</p>
+        <p class="menu-label">MAIN MENU</p>
 
-        <nav>
-            <a href="#" class="nav-link active">
-                <i data-lucide="layout-dashboard"></i> Dashboard
-            </a>
-            <a href="#market-rates" class="nav-link">
-                <i data-lucide="chart-no-axes-combined"></i> Market Rates
-            </a>
-            <a href="#categories" class="nav-link">
-                <i data-lucide="grid-2x2"></i> Categories
-            </a>
-            <a href="#market-info" class="nav-link">
-                <i data-lucide="map-pin"></i> Market Details
-            </a>
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active">🏠 Overview</a>
+            <a href="#rates" class="nav-link">💰 Market Rates</a>
+            <a href="#comparison" class="nav-link">⚖️ Rate Comparison</a>
+            <a href="#news" class="nav-link">📰 Marketing News</a>
+            <a href="#seo" class="nav-link">🔍 SEO Intelligence</a>
+            <a href="#social" class="nav-link">📱 Social Analytics</a>
+            <a href="#ai-tools" class="nav-link">🤖 AI Marketing Studio</a>
+            <a href="#budget" class="nav-link">🧮 Budget Calculator</a>
+            <a href="#history" class="nav-link">📊 Historical Tracker</a>
+            <a href="#india" class="nav-link">🇮🇳 India Insights</a>
+            <a href="#alerts" class="nav-link">🔔 Smart Alerts</a>
+            <a href="#reports" class="nav-link">📄 Reports</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <div class="help-card">
-                <i data-lucide="headset"></i>
-                <h4>Need Help?</h4>
-                <p>Get support for market updates.</p>
+            <a href="#settings" class="nav-link">⚙️ Settings</a>
+            <div class="sidebar-footer">
+                <h4>MarketPulse</h4>
+                <p>Digital Marketing Intelligence</p>
+                <small>Version 2.0</small>
             </div>
         </div>
+
     </aside>
 
-    <!-- Main Content -->
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- Header -->
+        <!-- HEADER -->
         <header class="topbar">
+
             <div>
-                <p class="welcome-text">WELCOME BACK</p>
-                <h1>Market Dashboard</h1>
+                <h1>Market Intelligence Dashboard</h1>
+                <p>Welcome to MarketPulse. Your daily marketing insights.</p>
             </div>
 
-            <div class="header-right">
-                <div class="date-box">
-                    <i data-lucide="calendar-days"></i>
-                    <span id="current-date">Loading...</span>
-                </div>
+            <div class="header-actions">
+                <span class="live-indicator">● Market Updates</span>
+                <button id="notificationBtn" class="icon-btn" aria-label="Notifications">🔔</button>
                 <div class="profile">
-                    <i data-lucide="user-round"></i>
+                    <div class="avatar">MP</div>
                     <span>Admin</span>
                 </div>
             </div>
+
         </header>
 
-        <!-- Welcome Banner -->
-        <section class="welcome-banner">
-            <div>
-                <span class="banner-label">DAILY MARKET REPORT</span>
-                <h2>Stay Updated. Make Better Decisions.</h2>
-                <p>Get the latest market prices and product details in one place.</p>
-                <a href="#market-rates" class="banner-btn">Explore Market Rates</a>
-            </div>
-            <div class="banner-icon">
-                <i data-lucide="chart-no-axes-combined"></i>
-            </div>
-        </section>
 
-        <!-- Statistics -->
-        <section class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon green">
-                    <i data-lucide="package"></i>
-                </div>
-                <p>Total Products</p>
-                <h2 id="total-products">0</h2>
-                <span>Products listed</span>
-            </div>
+        <!-- OVERVIEW -->
+        <section id="overview" class="section">
 
-            <div class="stat-card">
-                <div class="stat-icon blue">
-                    <i data-lucide="store"></i>
-                </div>
-                <p>Market Locations</p>
-                <h2>--</h2>
-                <span>Locations covered</span>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon orange">
-                    <i data-lucide="refresh-cw"></i>
-                </div>
-                <p>Last Updated</p>
-                <h2 id="last-updated">--</h2>
-                <span>Latest price update</span>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon purple">
-                    <i data-lucide="calendar-check"></i>
-                </div>
-                <p>Today's Report</p>
-                <h2>Daily</h2>
-                <span>Market price report</span>
-            </div>
-        </section>
-
-        <!-- Categories -->
-        <section id="categories" class="section">
             <div class="section-heading">
                 <div>
-                    <p class="section-subtitle">BROWSE PRODUCTS</p>
-                    <h2>Market Categories</h2>
+                    <h2>Today's Overview</h2>
+                    <p>Your digital marketing market at a glance.</p>
                 </div>
+                <span id="currentDate"></span>
             </div>
 
-            <div class="category-grid">
-                <button class="category-card" data-category="Vegetables">
-                    <span>🥦</span>
-                    <h3>Vegetables</h3>
-                </button>
+            <div class="stats-grid">
 
-                <button class="category-card" data-category="Fruits">
-                    <span>🍎</span>
-                    <h3>Fruits</h3>
-                </button>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <p>Average CPC</p>
+                    <h2 id="avgCPC">₹12.50</h2>
+                    <span>Illustrative estimate</span>
+                </div>
 
-                <button class="category-card" data-category="Grains">
-                    <span>🌾</span>
-                    <h3>Grains</h3>
-                </button>
+                <div class="stat-card">
+                    <div class="stat-icon">👁️</div>
+                    <p>Average CPM</p>
+                    <h2 id="avgCPM">₹85.00</h2>
+                    <span>Illustrative estimate</span>
+                </div>
 
-                <button class="category-card" data-category="Spices">
-                    <span>🌶️</span>
-                    <h3>Spices</h3>
-                </button>
+                <div class="stat-card">
+                    <div class="stat-icon">📢</div>
+                    <p>Platforms Tracked</p>
+                    <h2>5+</h2>
+                    <span>Advertising platforms</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <p>Trending Topics</p>
+                    <h2 id="trendingCount">25</h2>
+                    <span>Demo trend indicators</span>
+                </div>
+
             </div>
+
+            <div class="content-grid">
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Advertising Cost Trends</h3>
+                            <p>Sample monthly CPC data</p>
+                        </div>
+                        <select id="trendPeriod">
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly" selected>Monthly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+                    <canvas id="marketTrendChart"></canvas>
+                </div>
+
+                <div class="panel">
+                    <h3>Platform Distribution</h3>
+                    <p>Illustrative marketing allocation</p>
+                    <canvas id="platformChart"></canvas>
+                </div>
+
+            </div>
+
         </section>
 
-        <!-- Market Rates -->
-        <section id="market-rates" class="section">
+
+        <!-- MARKET RATES -->
+        <section id="rates" class="section">
+
             <div class="section-heading">
                 <div>
-                    <p class="section-subtitle">LATEST PRICE INFORMATION</p>
-                    <h2>Today's Market Rates</h2>
+                    <h2>Daily Marketing Rates</h2>
+                    <p>Estimated digital advertising costs in India.</p>
                 </div>
-                <span class="live-badge">
-                    <span class="live-dot"></span> Market Overview
-                </span>
+                <button class="primary-btn" id="refreshRates">↻ Refresh Rates</button>
             </div>
 
-            <div class="filter-bar">
-                <div class="search-box">
-                    <i data-lucide="search"></i>
-                    <input type="text" id="search-input"
-                        placeholder="Search products...">
+            <div class="panel table-panel">
+
+                <div class="table-controls">
+                    <input type="search" id="rateSearch" placeholder="Search platform...">
+
+                    <select id="rateFilter">
+                        <option value="all">All Platforms</option>
+                        <option value="search">Search Advertising</option>
+                        <option value="social">Social Media</option>
+                        <option value="video">Video Advertising</option>
+                    </select>
                 </div>
 
-                <select id="category-filter">
-                    <option value="All">All Categories</option>
-                    <option value="Vegetables">Vegetables</option>
-                    <option value="Fruits">Fruits</option>
-                    <option value="Grains">Grains</option>
-                    <option value="Spices">Spices</option>
-                </select>
+                <div class="table-responsive">
+                    <table id="ratesTable">
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>Advertising Type</th>
+                                <th>Estimated CPC</th>
+                                <th>Estimated CPM</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ratesBody">
+                            <tr>
+                                <td>Google Ads</td>
+                                <td>Search</td>
+                                <td>₹10–₹80</td>
+                                <td>₹50–₹300</td>
+                                <td>Sample Estimate</td>
+                            </tr>
+                            <tr>
+                                <td>Instagram Ads</td>
+                                <td>Social</td>
+                                <td>₹5–₹30</td>
+                                <td>₹40–₹200</td>
+                                <td>Sample Estimate</td>
+                            </tr>
+                            <tr>
+                                <td>Facebook Ads</td>
+                                <td>Social</td>
+                                <td>₹3–₹25</td>
+                                <td>₹30–₹180</td>
+                                <td>Sample Estimate</td>
+                            </tr>
+                            <tr>
+                                <td>YouTube Ads</td>
+                                <td>Video</td>
+                                <td>₹2–₹15</td>
+                                <td>₹20–₹150</td>
+                                <td>Sample Estimate</td>
+                            </tr>
+                            <tr>
+                                <td>LinkedIn Ads</td>
+                                <td>Social</td>
+                                <td>₹30–₹150</td>
+                                <td>₹150–₹800</td>
+                                <td>Sample Estimate</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                <button class="refresh-btn" id="refresh-btn">
-                    <i data-lucide="refresh-cw"></i> Refresh
-                </button>
+                <p class="disclaimer">
+                    Note: These are illustrative demo ranges, not verified current market benchmarks.
+                    Actual costs depend on audience, location, competition and campaign objectives.
+                </p>
+
             </div>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>PRODUCT</th>
-                            <th>CATEGORY</th>
-                            <th>MARKET LOCATION</th>
-                            <th>UNIT</th>
-                            <th>PRICE (₹)</th>
-                            <th>STATUS</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="market-table-body">
-                        <tr>
-                            <td colspan="6">Loading market rates...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <p class="table-note">
-                <i data-lucide="info"></i>
-                Prices are indicative. Check the market source before trading.
-            </p>
         </section>
 
-        <!-- Market Details -->
-        <section id="market-info" class="section market-info">
-            <div>
-                <p class="section-subtitle">MARKET INFORMATION</p>
-                <h2>Market Details</h2>
-                <p>View the location and information related to the listed market prices.</p>
-            </div>
 
-            <div class="info-card">
-                <i data-lucide="map-pin"></i>
+        <!-- RATE COMPARISON -->
+        <section id="comparison" class="section">
+
+            <div class="section-heading">
                 <div>
-                    <h3>Market Location</h3>
-                    <p id="market-location">Tamil Nadu</p>
+                    <h2>Marketing Rate Comparison Engine</h2>
+                    <p>Compare advertising platforms and estimated costs.</p>
                 </div>
             </div>
+
+            <div class="panel">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="compareMetric">Select Metric</label>
+                        <select id="compareMetric">
+                            <option value="cpc">Cost Per Click (CPC)</option>
+                            <option value="cpm">Cost Per 1000 Impressions (CPM)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comparePlatform">Platform</label>
+                        <select id="comparePlatform">
+                            <option value="all">All Platforms</option>
+                            <option value="google">Google Ads</option>
+                            <option value="instagram">Instagram Ads</option>
+                            <option value="facebook">Facebook Ads</option>
+                            <option value="youtube">YouTube Ads</option>
+                            <option value="linkedin">LinkedIn Ads</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button id="compareBtn" class="primary-btn">Compare Rates</button>
+
+                <div id="comparisonResult" class="result-area">
+                    Select your comparison options to view results.
+                </div>
+
+            </div>
+
         </section>
 
-        <!-- Footer -->
-        <footer>
-            <p>© 2026 MarketPulse. All Rights Reserved.</p>
-            <p>Daily Market Rates & Information Portal</p>
-        </footer>
 
-    </main>
+        <!-- MARKETING NEWS -->
+        <section id="news" class="section">
 
-    <script src="script.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
+            <div class="section-heading">
+                <div>
+                    <h2>Digital Marketing News</h2>
+                    <p>Industry updates and marketing developments.</p>
+                </div>
+                <span class="tag">News Feed</span>
+            </div>
 
-</body>
-</html>
+            <div class="news-grid">
+
+                <article class="news-card">
+                    <span class="news-category">SEO</span>
+                    <h3>Google Search Updates</h3>
+                    <p>Stay informed about search ranking systems and algorithm announcements.</p>
+                    <a href="https://developers.google.com/search/updates" target="_blank" rel="noopener">Read Updates →</a>
+                </article>
+
+                <article class="news-card">
+                    <span class="news-category">Social Media</span>
+                    <h3>Meta Business Updates</h3>
+                    <p>Explore advertising tools, business features and platform announcements.</p>
+                    <a href="https://www.facebook.com/business/news" target="_blank" rel="noopener">Read Updates →</a>
+                </article>
+
+                <article class="news-card">
+                    <span class="news-category">AI Marketing</span>
+                    <h3>Artificial Intelligence Trends</h3>
+                    <p>Discover how AI is changing digital marketing and content creation.</p>
+                    <a href="https://blog.google/technology/ai/" target="_blank" rel="noopener">Read Updates →</a>
+                </article>
+
+                <article class="news-card">
+                    <span class="news-category">Advertising</span>
+                    <h3>Google Ads Announcements</h3>
+                    <p>Explore advertising products, campaign tools and new features.</p>
+                    <a href="https://blog.google/products/ads-commerce/" target="_blank" rel="noopener">Read Updates →</a>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEO INTELLIGENCE -->
+        <section id="seo" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>SEO Intelligence</h2>
+                    <p>Keyword research and website SEO analysis tools.</p>
+                </div>
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel">
+                    <h3>Keyword Research</h3>
+
+                    <div class="form-group">
+                        <label for="keywordInput">Enter Keyword</label>
+                        <input type="text" id="keywordInput" placeholder="Example: Digital Marketing">
+                    </div>
+
+                    <button class="primary-btn" id="keywordBtn">Analyse Keyword</button>
+
+                    <div id="keywordResult" class="result-area"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Website SEO Score Checker</h3>
+
+                    <div class="form-group">
+                        <label for="websiteURL">Website URL</label>
+                        <input type="url" id="websiteURL" placeholder="https://example.com">
+                    </div>
+
+                    <button class="primary-btn" id="seoCheckBtn">Check SEO</button>
+
+                    <div id="seoResult" class="result-area"></div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>SEO Intelligence Features</h3>
+                <div class="feature-grid">
+                    <div>🔎 Keyword Research</div>
+                    <div>📈 Ranking Tracker</div>
+                    <div>📊 Search Volume Analysis</div>
+                    <div>🎯 Competitor Keywords</div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SOCIAL MEDIA ANALYTICS -->
+        <section id="social" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Social Media Analytics</h2>
+                    <p>Monitor trends and analyse engagement performance.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">#️⃣</div>
+                    <p>Trending Hashtags</p>
+                    <h2>150+</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">❤️</div>
+                    <p>Engagement Analysis</p>
+                    <h2>Active</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <p>Viral Content</p>
+                    <h2>Tracking</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Trending Hashtags</h3>
+                <div id="hashtagList" class="hashtag-list">
+                    <span>#DigitalMarketing</span>
+                    <span>#SEO</span>
+                    <span>#SocialMedia</span>
+                    <span>#ContentMarketing</span>
+                    <span>#ArtificialIntelligence</span>
+                    <span>#MarketingStrategy</span>
+                </div>
+                <p class="disclaimer">Demo hashtags. Live trending data requires platform data sources.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Engagement Rate Calculator</h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="likes">Likes</label>
+                        <input type="number" id="likes" min="0" placeholder="1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="comments">Comments</label>
+                        <input type="number" id="comments" min="0" placeholder="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="followers">Followers</label>
+                        <input type="number" id="followers" min="1" placeholder="10000">
+                    </div>
+                </div>
+
+                <button class="primary-btn" id="engagementBtn">Calculate Engagement</button>
+                <div id="engagementResult" class="result-area"></div>
+            </div>
+
+        </section>
+
+
+        <!-- AI MARKETING STUDIO -->
+        <section id="ai-tools" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>AI Marketing Studio</h2>
+                    <p>Your intelligent marketing content assistant.</p>
+                </div>
+                <span class="tag">AI Tools</span>
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel">
+                    <h3>AI Caption Generator</h3>
+
+                    <div class="form-group">
+                        <label for="captionTopic">Content Topic</label>
+                        <input type="text" id="captionTopic" placeholder="Enter your topic">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="captionTone">Caption Style</label>
+                        <select id="captionTone">
+                            <option>Professional</option>
+                            <option>Creative</option>
+                            <option>Friendly</option>
+                            <option>Promotional</option>
+                        </select>
+                    </div>
+
+                    <button class="primary-btn" id="captionBtn">Generate Caption</button>
+                    <div id="captionResult" class="result-area"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Hashtag Generator</h3>
+
+                    <div class="form-group">
+                        <label for="hashtagTopic">Enter Topic</label>
+                        <input type="text" id="hashtagTopic" placeholder="Example: Technology">
+                    </div>
+
+                    <button class="primary-btn" id="hashtagBtn">Generate Hashtags</button>
+                    <div id="hashtagResult" class="result-area"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Content Idea Generator</h3>
+
+                    <div class="form-group">
+                        <label for="ideaTopic">Business / Industry</label>
+                        <input type="text" id="ideaTopic" placeholder="Enter your industry">
+                    </div>
+
+                    <button class="primary-btn" id="ideaBtn">Generate Ideas</button>
+                    <div id="ideaResult" class="result-area"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>AI Campaign Doctor</h3>
+
+                    <div class="form-group">
+                        <label for="campaignBudget">Campaign Budget (₹)</label>
+                        <input type="number" id="campaignBudget" min="0" placeholder="5000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="campaignClicks">Campaign Clicks</label>
+                        <input type="number" id="campaignClicks" min="0" placeholder="1000">
+                    </div>
+
+                    <div class="form-gro
