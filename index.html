@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daily Market Rates and Price Updates">
+    <title>MarketPulse | Daily Market Rates</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon"><i data-lucide="trending-up"></i></span>
+            <h2>Market<span>Pulse</span></h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+            <a href="#market-rates" class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i> Market Rates
+            </a>
+            <a href="#categories" class="nav-link">
+                <i data-lucide="grid-2x2"></i> Categories
+            </a>
+            <a href="#market-info" class="nav-link">
+                <i data-lucide="map-pin"></i> Market Details
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i data-lucide="headset"></i>
+                <h4>Need Help?</h4>
+                <p>Get support for market updates.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <p class="welcome-text">WELCOME BACK</p>
+                <h1>Market Dashboard</h1>
+            </div>
+
+            <div class="header-right">
+                <div class="date-box">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="current-date">Loading...</span>
+                </div>
+                <div class="profile">
+                    <i data-lucide="user-round"></i>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-label">DAILY MARKET REPORT</span>
+                <h2>Stay Updated. Make Better Decisions.</h2>
+                <p>Get the latest market prices and product details in one place.</p>
+                <a href="#market-rates" class="banner-btn">Explore Market Rates</a>
+            </div>
+            <div class="banner-icon">
+                <i data-lucide="chart-no-axes-combined"></i>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i data-lucide="package"></i>
+                </div>
+                <p>Total Products</p>
+                <h2 id="total-products">0</h2>
+                <span>Products listed</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i data-lucide="store"></i>
+                </div>
+                <p>Market Locations</p>
+                <h2>--</h2>
+                <span>Locations covered</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i data-lucide="refresh-cw"></i>
+                </div>
+                <p>Last Updated</p>
+                <h2 id="last-updated">--</h2>
+                <span>Latest price update</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+                <p>Today's Report</p>
+                <h2>Daily</h2>
+                <span>Market price report</span>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="categories" class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-subtitle">BROWSE PRODUCTS</p>
+                    <h2>Market Categories</h2>
+                </div>
+            </div>
+
+            <div class="category-grid">
+                <button class="category-card" data-category="Vegetables">
+                    <span>🥦</span>
+                    <h3>Vegetables</h3>
+                </button>
+
+                <button class="category-card" data-category="Fruits">
+                    <span>🍎</span>
+                    <h3>Fruits</h3>
+                </button>
+
+                <button class="category-card" data-category="Grains">
+                    <span>🌾</span>
+                    <h3>Grains</h3>
+                </button>
+
+                <button class="category-card" data-category="Spices">
+                    <span>🌶️</span>
+                    <h3>Spices</h3>
+                </button>
+            </div>
+        </section>
+
+        <!-- Market Rates -->
+        <section id="market-rates" class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-subtitle">LATEST PRICE INFORMATION</p>
+                    <h2>Today's Market Rates</h2>
+                </div>
+                <span class="live-badge">
+                    <span class="live-dot"></span> Market Overview
+                </span>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="search-input"
+                        placeholder="Search products...">
+                </div>
+
+                <select id="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Grains">Grains</option>
+                    <option value="Spices">Spices</option>
+                </select>
+
+                <button class="refresh-btn" id="refresh-btn">
+                    <i data-lucide="refresh-cw"></i> Refresh
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PRODUCT</th>
+                            <th>CATEGORY</th>
+                            <th>MARKET LOCATION</th>
+                            <th>UNIT</th>
+                            <th>PRICE (₹)</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="market-table-body">
+                        <tr>
+                            <td colspan="6">Loading market rates...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="table-note">
+                <i data-lucide="info"></i>
+                Prices are indicative. Check the market source before trading.
+            </p>
+        </section>
+
+        <!-- Market Details -->
+        <section id="market-info" class="section market-info">
+            <div>
+                <p class="section-subtitle">MARKET INFORMATION</p>
+                <h2>Market Details</h2>
+                <p>View the location and information related to the listed market prices.</p>
+            </div>
+
+            <div class="info-card">
+                <i data-lucide="map-pin"></i>
+                <div>
+                    <h3>Market Location</h3>
+                    <p id="market-location">Tamil Nadu</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 MarketPulse. All Rights Reserved.</p>
+            <p>Daily Market Rates & Information Portal</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
